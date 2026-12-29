@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Office Quiz, big screen</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+body{background:radial-gradient(ellipse 90% 70% at 50% -10%,#2a4270,transparent),var(--navy);color:#fff;background-attachment:fixed}
+main{max-width:1280px;margin:auto;padding:28px 32px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:3px solid var(--gold);padding-bottom:12px}
+.head h1{font-size:clamp(1.4rem,3vw,2.5rem)}
+.tools{display:flex;gap:8px}
+.icon,.line-btn{background:transparent;border:2px solid #ffffff3d;border-radius:10px;cursor:pointer;font-weight:700;transition:background .2s,border-color .2s}
+.icon{width:46px;height:46px;display:grid;place-items:center}
+.line-btn{padding:11px 20px}
+.icon:hover,.line-btn:hover{background:#ffffff17;border-color:#ffffff7a}
+.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon.off{opacity:.45;text-decoration:line-through}
+.icon.off svg .wave{display:none}
+.lobby{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:44px;margin-top:30px}
+@media(max-width:850px){.lobby{grid-template-columns:1fr}}
+.join{background:#fff;color:var(--ink);border-radius:18px;padding:22px;text-align:center;align-self:start;box-shadow:0 20px 50px #0006}
+.join h2{font-size:1.5rem}
+.join img{width:100%;display:block}
+#link{word-break:break-all;font-weight:800;font-size:1.1rem}
+.count{display:flex;align-items:baseline;gap:14px;font-size:1.4rem;font-weight:700}
+.count b{font-size:4rem;font-weight:800;color:var(--gold);line-height:1}
+#chips{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0;min-height:250px;align-content:flex-start}
+.chip{display:flex;align-items:center;gap:10px;background:var(--navy2);border:0;border-radius:40px;padding:6px 20px 6px 6px;font-weight:800;font-size:1.2rem;cursor:pointer}
+.chip:hover{background:#5a2730}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-top:1px solid #ffffff2b;padding-top:20px}
+select{padding:11px;border-radius:10px;background:var(--navy2);border:2px solid #ffffff3d;font-weight:700}
+.row .btn{margin-left:auto;font-size:1.25rem;padding:14px 40px}
+#countdown{position:fixed;inset:0;background:var(--navy);z-index:15;display:grid;place-items:center;font-size:40vh;font-weight:800;color:var(--gold)}
+.sub{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;font-weight:700;font-size:1.15rem}
+#board{position:relative;transition:height .3s}
+.line{position:absolute;left:0;right:0;height:62px;display:grid;grid-template-columns:52px 42px minmax(100px,1fr) minmax(0,2fr) 76px 110px;gap:14px;align-items:center;padding:0 18px;background:var(--navy2);border-radius:10px;font-size:1.3rem;font-weight:800;transition:top .7s cubic-bezier(.25,1,.35,1),background .3s,opacity .3s}
+.line.first{background:var(--gold);color:var(--ink)}
+.line.off{opacity:.45}
+.line>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{display:flex;gap:3px;height:12px}
+.prog i{flex:1;background:#8a96ad55;border-radius:2px;transition:background .3s}
+.prog i.on{background:#fff}
+.first .prog i.on{background:var(--ink)}
+.pts{text-align:right;font-size:1.6rem}
+@media(max-width:700px){.line{grid-template-columns:34px 34px 1fr 72px;font-size:1rem;gap:8px;padding:0 10px}.line .prog,.line .qn{display:none}}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-top:30px;min-height:370px}
+.step{flex:1;max-width:260px;text-align:center}
+.who{animation:enter .5s both;margin-bottom:10px}
+.who .av{width:76px;height:76px;font-size:2rem;border:3px solid #fff}
+.who strong{display:block;font-size:1.6rem;font-weight:800;overflow-wrap:anywhere}
+.block{border-radius:12px 12px 0 0;background:var(--navy2);border-top:6px solid #b9c3d6;display:grid;place-items:center;font-size:4rem;font-weight:800;transform-origin:bottom;animation:rise .8s cubic-bezier(.2,.9,.3,1) both}
+.p0 .block{background:var(--gold);color:var(--ink);border-color:#ffe08a}
+.p2 .block{border-color:#c98a55}
+@keyframes rise{from{transform:scaleY(0)}}
+.after{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px;margin:28px 0}
+#rest div{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;border-bottom:1px solid #ffffff26;font-weight:700;font-size:1.15rem}
+#hard{background:#fff;color:var(--ink);border-radius:14px;padding:20px 22px;align-self:start}
+#hard h2{font-size:1.15rem;color:var(--bad)}
+#hard p{font-weight:800;margin:6px 0}
+.end-actions{display:flex;justify-content:center;gap:16px}
+#images .sub{margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--navy2);border-radius:12px;padding:14px;font-weight:700}
+.thumb{height:140px;border-radius:8px;background:#0005 center/cover no-repeat;display:grid;place-items:center;margin-top:auto}
+input[type=file]{font-size:.85rem}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="countdown" class="hidden"></div>
+<main>
+  <div class="head">
+    <h1>ප්‍රශ්න විචාරාත්මක තරගය</h1>
+    <div class="tools">
+      <button class="icon" id="mute" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+      <button class="icon" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+  </div>
+
+  <section id="lobby" class="lobby enter">
+    <div class="join">
+      <h2>දුරකථනයෙන් Scan කරන්න</h2>
+      <img id="qr" alt="QR code to join">
+      <div id="link"></div>
+    </div>
+    <div>
+      <div class="count"><b id="total">0</b> දෙනෙක් එකතු වී ඇත</div>
+      <div id="chips"></div>
+      <div class="row">
+        <label>ප්‍රශ්නයකට තත්පර
+          <select id="seconds"><option>10</option><option>15</option><option selected>20</option><option>30</option><option>45</option><option>60</option></select></label>
+        <button class="line-btn" id="openImages">Question images</button>
+        <button class="btn" id="start" disabled>Start game</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="images" class="hidden">
+    <div class="sub"><span>ප්‍රශ්නවල පසුබිම් පින්තූර</span><button class="btn" id="closeImages">Done</button></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="playing" class="hidden">
+    <div class="sub"><span id="progress"></span><button class="line-btn" id="end">End game</button></div>
+    <div id="board"></div>
+  </section>
+
+  <section id="ended" class="hidden">
+    <div class="podium" id="podium"></div>
+    <div class="after"><div id="rest"></div><div id="hard"></div></div>
+    <div class="end-actions">
+      <button class="line-btn" id="again">Play laugh again</button>
+      <button class="btn" id="reset">New game</button>
+    </div>
+  </section>
+</main>
+<script src="/sound.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const key = new URLSearchParams(location.search).get('key') || '';
+const api = async (route, data = {}) => {
+  const res = await fetch(`/api/${route}?key=${encodeURIComponent(key)}`, { method: 'POST', body: JSON.stringify(data) });
+  const out = await res.json();
+  if (!res.ok) alert(out.error);
+  else if (route !== 'image') poll();
+  return out;
+};
+let pollTimer, version = 0;
+async function poll() {
+  clearTimeout(pollTimer);
+  const asked = ++version;
+  try {
+    const res = await fetch('/api/host?key=' + encodeURIComponent(key));
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    if (asked !== version) return;
+    state = data; render();
+  } catch { if (asked !== version) return; }
+  pollTimer = setTimeout(poll, state?.phase === 'ended' ? 5000 : 1500);
+}
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const avatar = p => el('span', 'av c' + p.color, [...new Intl.Segmenter().segment(p.name)][0].segment.toUpperCase());
+let state, lastPhase, known = new Set(), editing = false, questions = [], countTimer;
+
+async function setup() {
+  const res = await fetch('/api/setup?key=' + encodeURIComponent(key));
+  const data = await res.json();
+  if (!res.ok) return document.body.textContent = data.error;
+  $('qr').src = data.qr; $('link').textContent = data.link;
+  questions = data.questions; drawGrid();
+  poll();
+}
+
+function render() {
+  const { phase, players, total } = state;
+  const view = editing && phase === 'lobby' ? 'images' : phase;
+  ['lobby', 'images', 'playing', 'ended'].forEach(s => $(s).classList.toggle('hidden', s !== view));
+
+  if (phase === 'lobby') {
+    $('total').textContent = players.length;
+    $('start').disabled = !players.length;
+    if (players.some(p => !known.has(p.id))) Sound.join();
+    const sorted = [...players].sort((a, b) => a.name.localeCompare(b.name));
+    $('chips').replaceChildren(...sorted.map(p => {
+      const c = el('button', 'chip' + (known.has(p.id) ? '' : ' enter'));
+      c.append(avatar(p), p.name);
+      c.title = 'Click to remove';
+      c.onclick = () => api('kick', { id: p.id });
+      return c;
+    }));
+    known = new Set(players.map(p => p.id));
+  }
+  if (phase === 'playing') {
+    drawBoard(players, total);
+    $('progress').textContent = `අවසන් කළ අය: ${players.filter(p => p.finished).length} / ${players.length}`;
+  }
+  if (phase !== lastPhase) {
+    clearInterval(countTimer); $('countdown').classList.add('hidden');
+    if (phase === 'lobby') { celebrate(0); Sound.startMusic(); }
+    if (phase === 'playing') { $('board').replaceChildren(); drawBoard(players, total); Sound.stopMusic(); countdown(state.startsIn); }
+    if (phase === 'ended') { Sound.stopMusic(); drawResults(players, state.hardest); }
+    lastPhase = phase;
+  }
+}
+
+function countdown(ms) {
+  if (ms <= 0) return;
+  const box = $('countdown'), go = performance.now() + ms;
+  box.classList.remove('hidden');
+  const step = () => {
+    const left = go - performance.now();
+    if (left <= 0) { clearInterval(countTimer); box.classList.add('hidden'); return Sound.go(); }
+    const n = Math.ceil(left / 1000) + '';
+    if (box.textContent !== n) { box.textContent = n; Sound.tick(); }
+  };
+  step(); countTimer = setInterval(step, 100);
+}
+
+function drawBoard(players, total) {
+  const board = $('board');
+  const rows = new Map([...board.children].map(r => [r.dataset.id, r]));
+  players.forEach((p, i) => {
+    let row = rows.get(p.id);
+    if (!row) {
+      row = el('div', 'line'); row.dataset.id = p.id;
+      const prog = el('div', 'prog');
+      prog.append(...Array.from({ length: total }, () => el('i')));
+      row.append(el('span'), avatar(p), el('span', '', p.name), prog, el('span', 'qn'), el('span', 'pts'));
+      board.append(row);
+    }
+    rows.delete(p.id);
+    row.style.top = i * 70 + 'px';
+    row.className = 'line' + (i === 0 && p.score ? ' first' : '') + (p.online ? '' : ' off');
+    row.children[0].textContent = p.rank;
+    [...row.children[3].children].forEach((dot, n) => dot.className = n < p.done ? 'on' : '');
+    row.children[4].textContent = p.finished ? 'Done' : `${p.done}/${total}`;
+    countUp(row.children[5], p.score);
+  });
+  rows.forEach(r => r.remove());
+  board.style.height = players.length * 70 + 'px';
+}
+
+function countUp(node, to) {
+  const from = +node.textContent || 0;
+  if (+node.dataset.to === to) return;
+  node.dataset.to = to;
+  const start = performance.now();
+  requestAnimationFrame(function step(now) {
+    if (+node.dataset.to !== to) return;
+    const t = Math.min(1, Math.max(0, (now - start) / 600));
+    node.textContent = Math.round(from + (to - from) * t);
+    if (t < 1) requestAnimationFrame(step);
+  });
+}
+
+function drawResults(players, hard) {
+  const heights = [220, 160, 115];
+  $('podium').replaceChildren(...[1, 0, 2].filter(i => players[i]).map(i => {
+    const p = players[i], step = el('div', 'step p' + i), who = el('div', 'who');
+    const block = el('div', 'block', i + 1), delay = (2 - i) * .7;
+    who.append(avatar(p), el('strong', '', p.name), el('span', '', `ලකුණු ${p.score}`));
+    who.style.animationDelay = delay + .5 + 's';
+    block.style.cssText = `height:${heights[i]}px;animation-delay:${delay}s`;
+    step.append(who, block);
+    return step;
+  }));
+  $('rest').replaceChildren(...players.slice(3).map(p => {
+    const d = el('div'); d.append(el('span', '', `${p.rank}. ${p.name}`), el('span', '', p.score)); return d;
+  }));
+  $('rest').classList.toggle('hidden', players.length <= 3);
+  $('hard').classList.toggle('hidden', !hard);
+  if (hard) $('hard').replaceChildren(
+    el('h2', '', 'වැඩිම දෙනෙක් වැරදුණු ප්‍රශ්නය'),
+    el('p', '', `${hard.number}. ${hard.question}`),
+    el('div', '', `නිවැරදි පිළිතුර: ${hard.answer}`),
+    el('div', '', `${hard.tried} දෙනෙකුගෙන් ${hard.wrong} දෙනෙක් වැරදියි`));
+  Sound.fanfare();
+  setTimeout(() => { Sound.laugh(); celebrate(9000); }, 2000);
+}
+
+/* ---------- background images ---------- */
+function drawGrid() {
+  $('grid').replaceChildren(...questions.map((q, i) => {
+    const card = el('div', 'card');
+    const thumb = el('div', 'thumb', q.image ? '' : 'No image');
+    if (q.image) thumb.style.backgroundImage = `url("${q.image}")`;
+    const input = el('input'); input.type = 'file'; input.accept = 'image/*';
+    input.onchange = async () => {
+      if (!input.files[0]) return;
+      try {
+        const out = await api('image', { index: i, image: await shrink(input.files[0]) });
+        if (out.image) { q.image = out.image; drawGrid(); }
+      } catch { alert('Could not read that image. Use a JPG or PNG.'); }
+    };
+    card.append(el('div', '', `${i + 1}. ${q.question}`), thumb, input);
+    if (q.image) {
+      const del = el('button', 'line-btn', 'Remove image');
+      del.onclick = async () => { await api('image', { index: i }); q.image = null; drawGrid(); };
+      card.append(del);
+    }
+    return card;
+  }));
+}
+async function shrink(f) {
+  const img = await createImageBitmap(f);
+  const scale = Math.min(1, 1280 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas');
+  c.width = img.width * scale; c.height = img.height * scale;
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .82);
+}
+
+$('start').onclick = () => api('start', { seconds: +$('seconds').value });
+$('end').onclick = () => confirm('End the game now?') && api('end');
+$('reset').onclick = () => api('reset');
+$('again').onclick = () => { Sound.laugh(); celebrate(); };
+$('openImages').onclick = () => { editing = true; render(); };
+$('closeImages').onclick = () => { editing = false; render(); };
+$('mute').onclick = () => { const m = Sound.toggle(); $('mute').classList.toggle('off', m); if (!m && state?.phase === 'lobby') Sound.startMusic(); };
+$('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+document.addEventListener('click', e => {
+  Sound.unlock();
+  if (state?.phase === 'lobby' && !e.target.closest('#mute')) Sound.startMusic();
+});
+setup();
+</script>
+</body>
+</html>

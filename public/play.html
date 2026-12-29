@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1c33">
+<title>Office Quiz</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+body{background:var(--paper);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;position:sticky;top:0;z-index:5}
+.who{max-width:608px;margin:auto;display:flex;align-items:center;gap:10px;font-weight:700}
+.who .av{width:34px;height:34px}
+.who .name{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#score{font-size:1.3rem;font-weight:800;color:var(--gold)}
+main{max-width:640px;margin:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.card{background:#fff;border-radius:16px;padding:26px 20px;text-align:center;box-shadow:0 8px 24px #1522381a}
+#join{margin-top:8vh}
+#join h1{font-size:1.9rem}
+input{width:100%;padding:15px;border-radius:10px;border:2px solid #c9cfda;background:#fff;font-size:1.2rem;font-weight:700;text-align:center;margin:18px 0 14px}
+input:focus{border-color:var(--ink);outline:0}
+.btn.wide{width:100%}
+#err{color:var(--bad);font-weight:700;margin-top:12px}
+#wait .av{width:88px;height:88px;font-size:2.4rem;margin-bottom:10px}
+.muted{color:var(--muted)}
+#countNum{text-align:center;font-size:9rem;font-weight:800;margin-top:16vh;animation:beat 1s infinite}
+@keyframes beat{from{transform:scale(1.15)}30%{transform:scale(1)}}
+#marks{display:flex;gap:3px;margin-bottom:12px}
+#marks i{flex:1;height:7px;border-radius:2px;background:#cdd2dc;transition:background .3s}
+#marks i.now{background:var(--ink)}
+#marks i.y{background:var(--good)}#marks i.n{background:var(--bad)}
+.meta{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:10px}
+#secs{min-width:52px;text-align:center;border-radius:8px;background:var(--ink);color:#fff;font-weight:800;font-size:1.2rem;transition:background .3s}
+#secs.low{background:var(--bad)}
+.question{border-radius:16px;background:#fff center/cover no-repeat;box-shadow:0 8px 24px #1522381a;overflow:hidden;display:grid;align-items:end;min-height:150px}
+.question p{padding:22px 18px;font-size:1.32rem;font-weight:800;line-height:1.75;text-align:center}
+.question.photo{min-height:250px;color:#fff}
+.question.photo p{padding-top:70px;background:linear-gradient(transparent,#0a1220d9 55px,#0a1220e6);text-shadow:0 1px 3px #000}
+.track{height:6px;background:#cdd2dc;border-radius:6px;margin:12px 0;overflow:hidden}
+#time{display:block;height:100%;background:var(--ink);transform-origin:left}
+#opts{display:grid;gap:12px}
+.opt{--c:#c4362c;--d:#8d241d;display:flex;gap:14px;align-items:center;width:100%;min-height:68px;padding:12px 16px;border:0;border-radius:12px;background:var(--c);box-shadow:0 5px 0 var(--d);color:#fff;text-align:left;font-size:1.2rem;font-weight:800;cursor:pointer;transition:transform .1s,box-shadow .1s,opacity .3s,background .2s}
+.opt:nth-child(2){--c:#245fb8;--d:#173f7d}.opt:nth-child(3){--c:#a86700;--d:#744700}.opt:nth-child(4){--c:#217348;--d:#134a2d}
+.opt:not(:disabled):active,.opt.picked{transform:translateY(4px);box-shadow:0 1px 0 var(--d)}
+.opt b{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;flex:none}
+.opt span{flex:1}
+.opt.dim{opacity:.28}
+.opt.right{--c:#1f8a53;--d:#12603a;outline:4px solid var(--ink);outline-offset:1px}
+.opt.bad{--c:#c4362c;--d:#8d241d;animation:shake .4s}
+.opt.right::after{content:'✓';font-size:1.7rem}.opt.bad::after{content:'✕';font-size:1.5rem}
+@keyframes shake{25%{transform:translateX(-10px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+#result{position:fixed;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;line-height:1.4;text-align:center;color:#fff;font-weight:800;font-size:1.35rem;background:var(--good);transform:translateY(-110%);transition:transform .28s cubic-bezier(.2,.9,.3,1);z-index:6}
+#result small{display:block;font-size:.95rem;font-weight:700;opacity:.92}
+#result.show{transform:none}
+#result.no{background:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;border-top:2px solid var(--paper);padding-top:14px}
+.stats b{display:block;font-size:1.7rem;font-weight:800}
+#rank{font-size:4.2rem;font-weight:800;line-height:1.1}
+#review{margin-top:22px}
+#review h2{font-size:1.2rem;margin-bottom:10px}
+.rev{background:#fff;border-radius:10px;border-left:6px solid var(--good);padding:12px 14px;margin-bottom:8px}
+.rev.n{border-color:var(--bad)}
+.rev strong{display:block;font-weight:800}
+.rev div{font-weight:700;color:var(--good)}
+.rev del{color:var(--bad);font-weight:700;display:block}
+#net{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:30px;padding:8px 18px;font-weight:700;white-space:nowrap;z-index:10}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<header class="hidden" id="bar">
+  <div class="who"><span class="av" id="hAv"></span><span class="name" id="hName"></span><span id="hRank"></span><span id="score"></span></div>
+</header>
+<main>
+  <section id="join" class="card enter">
+    <h1>ප්‍රශ්න විචාරාත්මක තරගය</h1>
+    <p class="muted">නම ලියා තරගයට එකතු වන්න</p>
+    <form id="form">
+      <input id="name" maxlength="20" placeholder="ඔබේ නම" aria-label="Your name" autocomplete="off" required>
+      <button class="btn wide">තරගයට එකතු වන්න</button>
+    </form>
+    <p id="err" role="alert"></p>
+  </section>
+
+  <section id="wait" class="card hidden enter">
+    <span class="av" id="myAvatar"></span>
+    <h2 id="myName"></h2>
+    <p><b>ඔබ එකතු වුණා.</b></p>
+    <p class="muted">තරගය ආරම්භ වන තුරු රැඳී සිටින්න. තිරයේ ඔබේ නම පෙනෙයි.</p>
+  </section>
+
+  <section id="count" class="hidden"><div id="countNum"></div></section>
+
+  <section id="quiz" class="hidden">
+    <div id="marks"></div>
+    <div class="meta"><span id="qNo"></span><span id="secs"></span></div>
+    <div id="stage">
+      <div class="question" id="qCard"><p id="qText"></p></div>
+      <div class="track"><i id="time"></i></div>
+      <div id="opts"></div>
+    </div>
+    <div id="result" role="status"></div>
+  </section>
+
+  <section id="end" class="hidden">
+    <div class="card enter">
+      <div id="rank"></div>
+      <h1 id="endTitle"></h1>
+      <p class="muted" id="endNote"></p>
+      <div class="stats">
+        <div><b id="sScore"></b>ලකුණු</div>
+        <div><b id="sRight"></b>නිවැරදි</div>
+        <div><b id="sPct"></b>නිරවද්‍යතාව</div>
+      </div>
+    </div>
+    <div id="review"></div>
+  </section>
+</main>
+<div id="net" class="hidden" role="status">නැවත සම්බන්ධ වෙමින්…</div>
+<script src="/sound.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const store = {
+  get() { try { return localStorage.getItem('quizToken'); } catch { return null; } },
+  set(v) { try { v ? localStorage.setItem('quizToken', v) : localStorage.removeItem('quizToken'); } catch {} }
+};
+let token = store.get(), source, state, shownKey = '', answeredKey = '', raf, countTimer, nextTimer, deadline = 0, celebrated = false, view = 'join', lastRank = 0;
+
+function show(id) {
+  if (view === id) return;
+  view = id;
+  ['join', 'wait', 'count', 'quiz', 'end'].forEach(s => $(s).classList.toggle('hidden', s !== id));
+  scrollTo(0, 0);
+}
+const post = (url, data) => fetch(url, { method: 'POST', body: JSON.stringify(data) });
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const initial = name => [...new Intl.Segmenter().segment(name)][0].segment.toUpperCase();
+
+$('form').onsubmit = async e => {
+  e.preventDefault(); Sound.unlock(); $('err').textContent = '';
+  const button = e.submitter; button.disabled = true;
+  try {
+    const res = await post('/api/join', { name: $('name').value });
+    const data = await res.json();
+    if (!res.ok) $('err').textContent = data.error;
+    else { token = data.token; store.set(token); connect(); }
+  } catch { $('err').textContent = 'සම්බන්ධ වීමට නොහැකි විය. නැවත උත්සාහ කරන්න.'; }
+  button.disabled = false;
+};
+document.addEventListener('pointerdown', () => Sound.unlock());
+
+/* Netlify has no live connection, so the phone asks for updates. */
+let pollTimer, version = 0;
+function connect() { poll(); }
+async function poll() {
+  clearTimeout(pollTimer);
+  if (!token || document.hidden) return;
+  const asked = ++version;
+  try {
+    const res = await fetch('/api/state?token=' + token);
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    if (asked !== version) return;     // something newer happened meanwhile
+    $('net').classList.add('hidden');
+    render(data);
+  } catch { if (asked !== version) return; $('net').classList.remove('hidden'); }
+  if (token) pollTimer = setTimeout(poll, state?.phase === 'playing' && !state.me.finished ? 4000 : state?.phase === 'ended' ? 5000 : 2000);
+}
+// sends an answer or "next", and throws away any older update still on its way
+async function act(url, data) {
+  version++; clearTimeout(pollTimer);
+  try {
+    const res = await post(url, data);
+    if (!res.ok) throw new Error(res.status);
+    version++;
+    $('net').classList.add('hidden');
+    return await res.json();
+  } finally { pollTimer = setTimeout(poll, 4000); }
+}
+function stopClocks() { cancelAnimationFrame(raf); clearInterval(countTimer); clearTimeout(nextTimer); }
+function leave() {
+  clearTimeout(pollTimer); version++; token = null; store.set(null); shownKey = answeredKey = '';
+  stopClocks(); $('bar').classList.add('hidden'); $('net').classList.add('hidden'); show('join');
+}
+
+function render(s) {
+  if (s.phase === 'kicked') return leave();
+  state = s;
+  $('bar').classList.remove('hidden');
+  $('hAv').className = 'av c' + s.me.color; $('hAv').textContent = initial(s.me.name);
+  $('hName').textContent = s.me.name;
+  $('hRank').textContent = s.phase === 'lobby' || !s.me.rank ? '' : `#${s.me.rank}`;
+  $('score').textContent = s.phase === 'lobby' ? '' : s.me.score;
+  if (s.phase !== 'playing' || s.me.finished) { stopClocks(); shownKey = answeredKey = ''; $('result').className = ''; }
+  if (s.phase === 'lobby') {
+    celebrated = false; lastRank = 0; celebrate(0);
+    $('myAvatar').className = 'av c' + s.me.color; $('myAvatar').textContent = initial(s.me.name);
+    $('myName').textContent = s.me.name; return show('wait');
+  }
+  if (s.phase === 'ended' || s.me.finished) return renderEnd(s);
+  celebrated = false;
+  if (s.startsIn > 0) return countdown(s);
+  renderQuestion(s);
+}
+
+function countdown(s) {
+  show('count'); clearInterval(countTimer);
+  const go = performance.now() + s.startsIn;
+  const step = () => {
+    const left = go - performance.now();
+    if (left <= 0) { clearInterval(countTimer); Sound.go(); return renderQuestion({ ...state, startsIn: 0 }); }
+    const n = Math.ceil(left / 1000) + '';
+    if ($('countNum').textContent !== n) $('countNum').textContent = n;
+  };
+  step(); countTimer = setInterval(step, 100);
+}
+
+function drawMarks(s) {
+  const box = $('marks');
+  if (box.children.length !== s.total) box.replaceChildren(...s.marks.map(() => el('i')));
+  s.marks.forEach((m, i) => box.children[i].className = m === true ? 'y' : m === false ? 'n' : i === s.index ? 'now' : '');
+}
+
+function renderQuestion(s) {
+  show('quiz');
+  drawMarks(s);
+  $('qNo').textContent = `ප්‍රශ්නය ${s.index + 1} / ${s.total}`;
+  $('qCard').style.backgroundImage = s.image ? `url("${s.image}")` : '';
+  $('qCard').classList.toggle('photo', !!s.image);
+  const key = s.round + ':' + s.index;
+  if (shownKey !== key) {
+    shownKey = key; answeredKey = '';
+    stopClocks();
+    $('qText').textContent = s.question;
+    $('result').classList.remove('show');
+    $('opts').replaceChildren(...s.options.map((text, i) => {
+      const b = el('button', 'opt');
+      b.append(el('b', '', i + 1), el('span', '', text));
+      b.onclick = () => { b.classList.add('picked'); answer(i); };
+      return b;
+    }));
+    $('stage').classList.remove('enter'); void $('stage').offsetWidth; $('stage').classList.add('enter');
+    deadline = performance.now() + s.remaining;
+    lastSecond = null;
+    scrollTo(0, 0);
+    if (!s.answer) tick();
+  }
+  if (s.answer) reveal(s);
+}
+
+let lastSecond;
+function tick() {
+  const left = Math.max(0, deadline - performance.now()), sec = Math.ceil(left / 1000);
+  $('time').style.transform = `scaleX(${left / (state.seconds * 1000)})`;
+  if (sec !== lastSecond) {
+    lastSecond = sec;
+    $('secs').textContent = sec;
+    $('secs').classList.toggle('low', sec <= 5);
+    if (sec <= 5 && sec > 0) Sound.tick();
+  }
+  if (!left) return answer(-1);
+  raf = requestAnimationFrame(tick);
+}
+
+async function answer(choice) {
+  const index = state.index;
+  cancelAnimationFrame(raf);
+  [...$('opts').children].forEach(b => b.disabled = true);
+  try {
+    render(await act('/api/answer', { token, index, choice }));
+  } catch {
+    $('net').classList.remove('hidden');
+    [...$('opts').children].forEach(b => { b.disabled = false; b.classList.remove('picked'); });
+    if (choice === -1) nextTimer = setTimeout(() => answer(-1), 2000);
+  }
+}
+
+function reveal(s) {
+  if (answeredKey === shownKey) return;
+  answeredKey = shownKey;
+  cancelAnimationFrame(raf);
+  const a = s.answer;
+  [...$('opts').children].forEach((b, i) => {
+    b.disabled = true;
+    b.classList.remove('picked');
+    b.classList.add(i === a.right ? 'right' : i === a.choice ? 'bad' : 'dim');
+  });
+  const up = lastRank && s.me.rank && s.me.rank < lastRank;
+  lastRank = s.me.rank || lastRank;
+  const note = [a.correct ? `+${a.points} ලකුණු` : 'නිවැරදි පිළිතුර කොළ පාටින්'];
+  if (a.correct && s.me.streak > 1) note.push(`පිට පිට ${s.me.streak}ක් නිවැරදියි`);
+  if (up) note.push(`${s.me.rank} වන ස්ථානයට ඉහළට`);
+  $('result').replaceChildren(a.correct ? 'නිවැරදියි!' : a.choice === -1 ? 'කාලය අවසන්' : 'වැරදියි', el('small', '', note.join(', ')));
+  $('result').className = 'show' + (a.correct ? '' : ' no');
+  a.correct ? Sound.correct() : Sound.wrong();
+  navigator.vibrate?.(a.correct ? 80 : [80, 60, 80]);
+  moveOn(s.index);
+}
+
+function moveOn(index) {
+  nextTimer = setTimeout(async () => {
+    try { render(await act('/api/next', { token, index })); }
+    catch { moveOn(index); }
+  }, 2200);
+}
+
+function renderEnd(s) {
+  show('end');
+  const over = s.phase === 'ended', r = s.me.rank;
+  $('rank').textContent = r ? '#' + r : '';
+  $('endTitle').textContent = !over ? 'ඔබ අවසන් කළා' : r === 1 ? 'ඔබ ජයග්‍රාහකයා!' : r ? `${r} වන ස්ථානය` : 'තරගය අවසන්';
+  $('endNote').textContent = over ? `ක්‍රීඩකයින් ${s.players} දෙනෙකුගෙන්` : 'අනෙක් අය අවසන් කරන තුරු ප්‍රධාන තිරය බලන්න.';
+  $('sScore').textContent = s.me.score;
+  $('sRight').textContent = `${s.me.correct}/${s.total}`;
+  $('sPct').textContent = Math.round(s.me.correct / s.total * 100) + '%';
+  $('review').replaceChildren(...(s.review ? [el('h2', '', 'ඔබේ පිළිතුරු'), ...s.review.map((q, i) => {
+    const box = el('div', 'rev' + (q.correct ? '' : ' n'));
+    box.append(el('strong', '', `${i + 1}. ${q.question}`));
+    if (!q.correct) box.append(el('del', '', q.yours ?? 'පිළිතුරක් නැත'));
+    box.append(el('div', '', q.answer));
+    return box;
+  })] : []));
+  if (over && r && !celebrated) {
+    celebrated = true;
+    if (r && r <= 3) celebrate(7000);
+    if (r === 1) { Sound.fanfare(); setTimeout(() => Sound.laugh(), 1700); }
+  }
+}
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden && token) connect(); });
+if (token) connect();
+</script>
+</body>
+</html>
