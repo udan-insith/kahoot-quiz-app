@@ -1,23 +1,22 @@
 # kahoot-quiz-app
 
-## Run
+# Office Quiz on Netlify
 
-1. Install Node.js 18 or newer (nodejs.org).
-2. In this folder: `npm install` (first time only), then `npm start`.
-3. Open the BIG SCREEN link printed in the terminal. Click the page once to enable sound.
-4. Phones join by scanning the QR. Laptop and phones must be on the same Wi-Fi.
-   Windows: when the firewall asks, click "Allow access".
+Needs Node.js 20 or newer and a free Netlify account. Run these inside this folder.
 
-## If phones cannot open the page
+    npm install
+    npx netlify-cli login
+    npx netlify-cli deploy --prod          (first time: choose "create and configure a new project")
+    npx netlify-cli env:set HOST_KEY choose-your-own-secret
+    npx netlify-cli deploy --prod          (again, so the key takes effect)
 
-Office Wi-Fi often blocks device-to-device traffic. Either connect everyone to a mobile hotspot /
-spare router, or host it online (for example a Render "Web Service": build `npm install`,
-start `npm start`, add environment variable HOST_KEY=your-secret, then open
-https://your-app.onrender.com/host?key=your-secret).
-Uploaded images on free hosting may be lost after a restart, so upload them just before the game.
+Big screen : https://YOUR-SITE.netlify.app/host?key=choose-your-own-secret
+Phones : scan the QR code
 
-## Change things
+Do not use drag-and-drop (Netlify Drop): it does not deploy the functions.
 
-- Questions: `questions.json` ("answer" is 1-4). Restart the server after editing.
-- Background images: "Question images" button on the big screen.
-- Laugh sound: put your own recording at `public/laugh.mp3` (replaces the built-in synthetic one).
+Laugh sound : put your recording at public/laugh.mp3 and deploy again.
+Questions : netlify/questions.mjs, then deploy again.
+Images : "Question images" button on the big screen.
+
+Keep the big screen tab open and visible during the game. It works out the ranks and ends the game.
