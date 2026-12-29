@@ -14,6 +14,10 @@ main{max-width:1280px;margin:auto;padding:28px 32px}
 .icon,.line-btn{background:transparent;border:2px solid #ffffff3d;border-radius:10px;cursor:pointer;font-weight:700;transition:background .2s,border-color .2s}
 .icon{width:46px;height:46px;display:grid;place-items:center}
 .line-btn{padding:11px 20px}
+.royal-voting{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.royal-vote-buttons{display:flex;flex-wrap:wrap;gap:10px}
+.royal-toggle{display:inline-flex;align-items:center;gap:8px}
+.royal-toggle-icon{font-size:1.25rem;line-height:1;min-width:14px}
 .icon:hover,.line-btn:hover{background:#ffffff17;border-color:#ffffff7a}
 .icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .icon.off{opacity:.45;text-decoration:line-through}
@@ -94,9 +98,14 @@ input[type=file]{font-size:.85rem}
     </div>
   </div>
 
-  <nav id="royalVoting" class="hidden" aria-label="WPS 2026 voting" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
-    <button class="line-btn" id="queenVote" type="button">♛ Queen WPS 2026</button>
-    <button class="line-btn" id="kingVote" type="button">♚ King WPS 2026</button>
+  <nav id="royalVoting" class="royal-voting hidden" aria-label="WPS 2026 voting">
+    <button class="line-btn royal-toggle" id="royalToggle" type="button" aria-expanded="false" aria-controls="royalVoteButtons" aria-label="Show surprise voting buttons">
+      <span>WPS 2026</span><span id="royalToggleIcon" class="royal-toggle-icon" aria-hidden="true">+</span>
+    </button>
+    <div id="royalVoteButtons" class="royal-vote-buttons hidden">
+      <button class="line-btn" id="queenVote" type="button">♛ Queen WPS 2026</button>
+      <button class="line-btn" id="kingVote" type="button">♚ King WPS 2026</button>
+    </div>
   </nav>
 
   <section id="lobby" class="lobby enter">
@@ -362,6 +371,14 @@ const openRoyal = category => {
   url.searchParams.set('category', category);
   url.searchParams.set('key', key);
   location.assign(url.href);
+};
+$('royalToggle').onclick = () => {
+  const toggle = $('royalToggle');
+  const expanded = toggle.getAttribute('aria-expanded') === 'true';
+  toggle.setAttribute('aria-expanded', String(!expanded));
+  toggle.setAttribute('aria-label', expanded ? 'Show surprise voting buttons' : 'Hide surprise voting buttons');
+  $('royalVoteButtons').classList.toggle('hidden', expanded);
+  $('royalToggleIcon').textContent = expanded ? '+' : '−';
 };
 $('queenVote').onclick = () => openRoyal('queen');
 $('kingVote').onclick = () => openRoyal('king');
