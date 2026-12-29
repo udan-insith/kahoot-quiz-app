@@ -16,8 +16,9 @@ const IDLE = 45000;      // a silent player stops holding up the end of the game
     n/<name>   reserves a name
     img/<n>    background picture
 */
-let store;
-const db = () => store ||= getStore({ name: 'office-quiz', consistency: 'strong' });
+// Netlify Blobs credentials can rotate between function invocations.
+// Resolve the current request's store instead of caching a client with an expired token.
+const db = () => getStore({ name: 'office-quiz', consistency: 'strong' });
 const read = async (key, fallback) => (await db().get(key, { type: 'json' })) ?? fallback;
 const write = (key, value) => db().setJSON(key, value);
 const NEW_GAME = { phase: 'lobby', seconds: 20, startAt: 0, round: 0, mode: 'host', q: 0, qStart: 0, revealed: false };
