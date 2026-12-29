@@ -35,6 +35,36 @@ const Sound = (() => {
       for (let i = 0; i < 12; i++) ha(delay + i * .19, pitch * (1 - i * .018), .5);
     });
   }
+  /* Background tune: 4 bars of 16 steps, 120 beats a minute */
+  const BASS = [110, 87.31, 130.81, 98];                          // A  F  C  G
+  const CHORDS = [[440, 523, 659], [349, 440, 523], [392, 523, 659], [392, 494, 587]];
+  const LEAD = [
+    [880, 0, 0, 1047, 0, 0, 1319, 0, 1175, 0, 1047, 0, 880, 0, 0, 0],
+    [698, 0, 0, 880, 0, 0, 1047, 0, 880, 0, 0, 0, 1047, 0, 880, 0],
+    [784, 0, 0, 1047, 0, 0, 1319, 0, 1568, 0, 1319, 0, 1047, 0, 0, 0],
+    [988, 0, 1175, 0, 988, 0, 784, 0, 880, 0, 988, 0, 1175, 0, 0, 0]
+  ];
+  let noise;
+  function hiss(len, freq, vol) {
+    if (!noise) {
+      noise = ctx.createBuffer(1, ctx.sampleRate * .3, ctx.sampleRate);
+      noise.getChannelData(0).forEach((_, i, d) => d[i] = Math.random() * 2 - 1);
+    }
+    const t = ctx.currentTime, src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = noise; f.type = 'highpass'; f.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    src.connect(f).connect(g).connect(ctx.destination); src.start(t); src.stop(t + len);
+  }
+  function playStep(step) {
+    const i = step % 16, bar = Math.floor(step / 16) % 4;
+    if (i % 4 === 0) tone(150, 0, .16, 'sine', .5, 45);            // kick
+    if (i % 8 === 4) hiss(.16, 1500, .25);                         // snare
+    if (i % 4 === 2) hiss(.05, 7000, .2);                          // hi-hat
+    if (i % 2 === 0) tone(BASS[bar] * (i % 4 === 2 ? 2 : 1), 0, .2, 'triangle', .28);
+    if (i === 3 || i === 6 || i === 11) CHORDS[bar].forEach(f => tone(f, 0, .14, 'sawtooth', .035));
+    if (LEAD[bar][i]) tone(LEAD[bar][i], 0, .22, 'square', .07);
+  }
   return {
     unlock,
     toggle() { muted = !muted; if (muted) this.stopMusic(); return muted; },
@@ -52,15 +82,19 @@ const Sound = (() => {
     },
     startMusic() {
       if (music || muted || !ctx) return;
-      const notes = [262, 330, 392, 330, 294, 370, 440, 370];
-      let i = 0;
-      music = setInterval(() => {
-        tone(notes[i % 8], 0, .25, 'triangle', .18);
-        if (i % 4 === 0) tone(notes[i % 8] / 2, 0, .4, 'sine', .32);
-        i++;
-      }, 280);
+      // your own track (public/music.mp3) is used if it exists, otherwise the built-in tune
+      const player = music = { audio: new Audio('/music.mp3'), timer: null };
+      player.audio.loop = true;
+      player.audio.play().catch(() => {
+        if (music !== player) return;
+        let step = 0;
+        player.timer = setInterval(() => playStep(step++), 125);
+      });
     },
-    stopMusic() { clearInterval(music); music = null; }
+    stopMusic() {
+      if (!music) return;
+      clearInterval(music.timer); music.audio.pause(); music = null;
+    }
   };
 })();
 
