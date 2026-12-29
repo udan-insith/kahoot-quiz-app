@@ -94,6 +94,11 @@ input[type=file]{font-size:.85rem}
     </div>
   </div>
 
+  <nav id="royalVoting" class="hidden" aria-label="WPS 2026 voting" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+    <button class="line-btn" id="queenVote" type="button">♛ Queen WPS 2026</button>
+    <button class="line-btn" id="kingVote" type="button">♚ King WPS 2026</button>
+  </nav>
+
   <section id="lobby" class="lobby enter">
     <div class="join">
       <h2>දුරකථනයෙන් Scan කරන්න</h2>
@@ -183,6 +188,7 @@ function render() {
   const { phase, players, total } = state;
   const view = editing && phase === 'lobby' ? 'images' : phase;
   ['lobby', 'images', 'playing', 'ended'].forEach(s => $(s).classList.toggle('hidden', s !== view));
+  $('royalVoting').classList.toggle('hidden', !['lobby', 'ended'].includes(view));
 
   if (phase === 'lobby') {
     $('total').textContent = players.length;
@@ -351,6 +357,14 @@ async function shrink(f) {
   return c.toDataURL('image/jpeg', .82);
 }
 
+const openRoyal = category => {
+  const url = new URL('/royal-host.html', location.origin);
+  url.searchParams.set('category', category);
+  url.searchParams.set('key', key);
+  location.assign(url.href);
+};
+$('queenVote').onclick = () => openRoyal('queen');
+$('kingVote').onclick = () => openRoyal('king');
 $('start').onclick = () => api('start', { seconds: +$('seconds').value, mode: $('mode').value });
 $('reveal').onclick = () => api('reveal', { from: state.stage.index });
 $('next').onclick = () => api('advance', { from: state.stage.index });

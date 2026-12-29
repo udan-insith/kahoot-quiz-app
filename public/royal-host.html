@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>WPS 2026 • Voting host</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/royal.css">
+<script src="/royal-common.js" defer></script>
+<script src="/royal-host.js" defer></script>
+</head>
+<body class="royal royal-host">
+<main class="royal-shell">
+  <header class="royal-header">
+    <a id="back" class="royal-link" href="/host">← Quiz host</a>
+    <button id="fullscreen" class="royal-outline" type="button">Full screen</button>
+  </header>
+  <div class="hero">
+    <div class="crown" aria-hidden="true">♛</div>
+    <h1 id="title">WPS 2026</h1>
+    <div class="category-tabs">
+      <a id="queen" href="/royal-host.html?category=queen">Queen WPS 2026</a>
+      <a id="king" href="/royal-host.html?category=king">King WPS 2026</a>
+    </div>
+  </div>
+  <div id="error" class="notice error hidden" role="alert"></div>
+  <p id="loading" class="notice" role="status">Preparing voting session…</p>
+  <div id="session" class="host-grid hidden">
+    <aside class="royal-panel qr-panel">
+      <span id="phase" class="phase-pill">Waiting</span>
+      <h2>Scan to vote</h2>
+      <div class="qr-frame"><img id="qr" alt="Scan this QR code to open the ballot" class="hidden"><span id="qr-loading">Generating QR code…</span></div>
+      <a id="vote-link" class="vote-link hidden" target="_blank" rel="noopener noreferrer"></a>
+      <button id="copy" class="royal-outline" type="button" disabled>Copy voting link</button>
+      <p id="qr-error" class="small" role="status"></p>
+      <div class="vote-total"><strong id="total">0</strong><span>votes received</span></div>
+    </aside>
+    <section class="royal-panel control-panel">
+      <div id="result" class="result hidden" aria-live="polite">
+        <span class="result-crown" aria-hidden="true">👑</span>
+        <h2 id="result-title"></h2>
+        <div id="result-names" class="winner-names"></div>
+        <p id="result-detail"></p>
+        <button id="celebrate" class="royal-outline hidden" type="button">Celebrate again</button>
+      </div>
+      <div id="setup">
+        <h2>Candidate names</h2>
+        <p class="small">Type the names you want on the ballot.</p>
+        <form id="candidate-form" class="candidate-form">
+          <label class="sr-only" for="candidate">Candidate name</label>
+          <input id="candidate" maxlength="80" placeholder="Enter candidate name" required autocomplete="off">
+          <button class="royal-primary" id="add" type="submit">Add name</button>
+        </form>
+      </div>
+      <h2 id="list-title">Candidates</h2>
+      <div id="candidates" class="candidate-list"></div>
+      <p id="empty" class="small">No candidates yet.</p>
+      <div class="actions">
+        <button id="open" class="royal-primary hidden" type="button">Open voting</button>
+        <button id="close" class="royal-primary hidden" type="button">Close voting</button>
+        <button id="reveal" class="royal-primary hidden" type="button">Reveal winner</button>
+        <button id="reset" class="royal-outline hidden" type="button">New voting round</button>
+      </div>
+      <p id="hint" class="small" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+<div id="confetti" aria-hidden="true"></div>
+</body>
+</html>

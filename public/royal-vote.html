@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>WPS 2026 • Cast your vote</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/royal.css">
+<script src="/royal-common.js" defer></script>
+<script src="/royal-vote.js" defer></script>
+</head>
+<body class="royal royal-voter">
+<main class="royal-shell">
+  <div class="hero"><div class="crown" aria-hidden="true">♛</div><h1 id="title">WPS 2026</h1></div>
+  <section class="royal-panel ballot">
+    <p id="error" class="notice error hidden" role="alert"></p>
+    <div id="status" role="status">Connecting to the voting screen…</div>
+    <div id="ballot" class="hidden">
+      <h2>Choose your favorite</h2>
+      <div id="options" class="vote-options" role="group" aria-label="Candidates"></div>
+      <button id="submit" class="royal-primary" disabled type="button">Cast my vote</button>
+      <p class="small">One vote per browser in this round. Your vote cannot be changed.</p>
+    </div>
+    <div id="receipt" class="receipt hidden">
+      <span class="receipt-icon" aria-hidden="true">✓</span>
+      <h2>Vote received!</h2><p id="chosen"></p>
+    </div>
+    <div id="result" class="result hidden" aria-live="polite">
+      <span class="result-crown" aria-hidden="true">👑</span>
+      <h2 id="result-title"></h2>
+      <div id="result-names" class="winner-names"></div>
+      <p id="result-detail"></p>
+    </div>
+  </section>
+</main>
+<div id="confetti" aria-hidden="true"></div>
+</body>
+</html>
