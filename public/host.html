@@ -105,7 +105,7 @@ input[type=file]{font-size:.85rem}
       <div id="chips"></div>
       <div class="row">
         <label>ප්‍රශ්නයකට තත්පර
-          <select id="seconds"><option>10</option><option>15</option><option selected>20</option><option>30</option><option>45</option><option>60</option></select></label>
+          <select id="seconds"><option>10</option><option>15</option><option selected>20</option><option>30</option><option>45</option><option>60</option><option value="90">90</option><option value="120">120 (2 min)</option><option value="180">180 (3 min)</option><option value="300">300 (5 min)</option></select></label>
         <label>Questions
           <select id="mode"><option value="host">I move to the next one</option><option value="self">Players go on their own</option></select></label>
         <button class="line-btn" id="openImages">Question images</button>
@@ -205,7 +205,7 @@ function render() {
   if (phase !== lastPhase) {
     clearInterval(countTimer); $('countdown').classList.add('hidden');
     if (phase === 'lobby') { celebrate(0); Sound.startMusic(); }
-    if (phase === 'playing') { $('board').replaceChildren(); drawBoard(players, total); Sound.stopMusic(); if (state.mode !== 'host') countdown(state.startsIn); }
+    if (phase === 'playing') { $('board').replaceChildren(); drawBoard(players, total); Sound.startMusic(); if (state.mode !== 'host') countdown(state.startsIn); }
     if (phase === 'ended') { Sound.stopMusic(); drawResults(players, state.hardest); }
     lastPhase = phase;
   }
@@ -365,11 +365,11 @@ $('reset').onclick = () => api('reset');
 $('again').onclick = () => { Sound.laugh(); celebrate(); };
 $('openImages').onclick = () => { editing = true; render(); };
 $('closeImages').onclick = () => { editing = false; render(); };
-$('mute').onclick = () => { const m = Sound.toggle(); $('mute').classList.toggle('off', m); if (!m && state?.phase === 'lobby') Sound.startMusic(); };
+$('mute').onclick = () => { const m = Sound.toggle(); $('mute').classList.toggle('off', m); if (!m && state && state.phase !== 'ended') Sound.startMusic(); };
 $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 document.addEventListener('click', e => {
   Sound.unlock();
-  if (state?.phase === 'lobby' && !e.target.closest('#mute')) Sound.startMusic();
+  if (state && state.phase !== 'ended' && !e.target.closest('#mute')) Sound.startMusic();
 });
 setup();
 </script>

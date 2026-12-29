@@ -55,8 +55,8 @@ const Sound = (() => {
       const notes = [262, 330, 392, 330, 294, 370, 440, 370];
       let i = 0;
       music = setInterval(() => {
-        tone(notes[i % 8], 0, .25, 'triangle', .07);
-        if (i % 4 === 0) tone(notes[i % 8] / 2, 0, .4, 'sine', .14);
+        tone(notes[i % 8], 0, .25, 'triangle', .18);
+        if (i % 4 === 0) tone(notes[i % 8] / 2, 0, .4, 'sine', .32);
         i++;
       }, 280);
     },

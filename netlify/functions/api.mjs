@@ -228,7 +228,7 @@ export default async req => {
     await write('game', {
       phase: 'playing', round: game.round + 1, startAt: Date.now() + COUNTDOWN,
       mode: data.mode === 'self' ? 'self' : 'host', q: 0, qStart: Date.now() + COUNTDOWN, revealed: false,
-      seconds: Math.min(120, Math.max(5, Number(data.seconds) || 20))
+      seconds: Math.min(300, Math.max(5, Number(data.seconds) || 20))
     });
     return json({});
   }
