@@ -1,153 +1,361 @@
-// "answer" is 1-4
-export default [
-  {
-    "question": "පළාත් කාර්යාලයේ කෑමක සුවඳ දැනුන විට ඔබට මුලින්ම මතකයට එන නම කුමක්ද?",
-    "options": [
-      "බිමාලි",
-      "ශර්මිලා",
-      "ගීත්‍යා",
-      "ඔෂාරා"
-    ],
-    "answer": 3
-  },
-  {
-    "question": "උදෑසන 8 පසු වී පළාත් කාර්යාලයේ පිටුපස දොරින් පැමිණෙන්නේ කවුද?",
-    "options": [
-      "චතුරි",
-      "සජානි",
-      "නිශාදි",
-      "මදුසංක"
-    ],
-    "answer": 1
-  },
-  {
-    "question": "පළාත් කාර්යාලයේ රිය ධාවනයේදී දැන් නින්ද යයි දැන් නින්ද යයි සිතිය හැකි රියදුරා කවුද?",
-    "options": [
-      "රුවන්සිරි",
-      "නදීශ",
-      "ලලිත්",
-      "කුරේ"
-    ],
-    "answer": 3
-  },
-  {
-    "question": "දවසේ හැම මොහොතේම හමු වූ විට බීලා වගේ කතා කරන්නේ කවුද?",
-    "options": [
-      "ලලිත්",
-      "නිශාන්ත",
-      "දිලිනි",
-      "රුවන්සිරි"
-    ],
-    "answer": 4
-  },
-  {
-    "question": "වැඩිම වාර ගණනක් ඇවිදීමට ගොස් පොළොව සිපගත් පුද්ගලයා කවුද?",
-    "options": [
-      "කසුන්",
-      "මධුශානි",
-      "පවනි",
-      "ගීත්‍යා"
-    ],
-    "answer": 4
-  },
-  {
-    "question": "ක්‍රිකට් තරගයක් පවතින සෑම විටම ඔට්ටු අල්ලා පරාජය පමණක් හිමි පුද්ගලයා කවුද?",
-    "options": [
-      "හසිඳු",
-      "නිශාන්ත",
-      "සඳුන්",
-      "ප්‍රසන්න"
-    ],
-    "answer": 3
-  },
-  {
-    "question": "පළාත් කාර්යාලයේ වැඩිම කාන්තා ආකර්ෂණයක් සහිත පුද්ගලයා මින් කවරෙක්ද?",
-    "options": [
-      "කුරේ",
-      "අඛිල",
-      "පීරිස්",
-      "දිනේෂ්"
-    ],
-    "answer": 1
-  },
-  {
-    "question": "දුරකථනයෙන් කතා කරන විට පළාත් කාර්යාලයේ සුන්දර හඬකින් වඩාත්ම ලයාන්විතව කතා කරන්නේ කවුද?",
-    "options": [
-      "ශශික සර්",
-      "උපුල්දෙනිය මිස්",
-      "නාලිකා මිස්",
-      "ශ්‍යාමලී මැඩම්"
-    ],
-    "answer": 3
-  },
-  {
-    "question": "කම්පියුටර් තිරය තුළම ඔලුව ඔබා, ගින්නක් ඇති වුවත් නොදන්නා සේ වැඩ කළ හැකි පුද්ගලයා කවුද?",
-    "options": [
-      "තනුජා",
-      "හේරත්ලා",
-      "පුන්මා",
-      "තුෂානි"
-    ],
-    "answer": 4
-  },
-  {
-    "question": "වඩාත්ම ගැළපෙන යුගලය තෝරන්න.",
-    "options": [
-      "පවනි, මදුසන්ක",
-      "බිමාලි, ප්‍රියන්ත",
-      "දිලිනි, රුක්ෂාන්",
-      "චතුරි, දිනේෂ්"
-    ],
-    "answer": 2
-  },
-  {
-    "question": "බෝතල් තුන හතරක් වුවත් පානය කර තනි කකුලෙන් සිටගෙන සිටිය හැක්කේ මින් කාටද?",
-    "options": [
-      "කුරේ",
-      "දිනේෂ්",
-      "රුක්ෂාන්",
-      "ධර්මරත්න"
-    ],
-    "answer": 1
-  },
-  {
-    "question": "පළාත් කාර්යාලයේ ට්‍රැක්ටරයක් පණගැන්වූවා සේ සිනහ විය හැකි පුද්ගලයා මින් කවරෙක්ද?",
-    "options": [
-      "දිලිනි",
-      "කාංචනා",
-      "තිනිති",
-      "සඳමාලි"
-    ],
-    "answer": 3
-  },
-  {
-    "question": "උපන්දින ගීතය වාදනය වන විට, ඊට හා සමාන ස්වරයෙන් ගායනා කළ හැකි පුද්ගලයා කවුද?",
-    "options": [
-      "ඔෂාරා",
-      "මදුශානි",
-      "අනුරාධා",
-      "සුලක්ඛනා"
-    ],
-    "answer": 2
-  },
-  {
-    "question": "වඩාත්ම කාර්යශූර, කඩිසර, ප්‍රියමනාප හා සිනාමුසු වැඩකළ හැකි දෙපාර්තමේන්තුව මින් කුමක්ද?",
-    "options": [
-      "පොදු පරිපාලන අංශය",
-      "ප්‍රාදේශීය ණය මධ්‍යස්ථානය",
-      "නීති අංශය",
-      "පළාත් අලෙවි අංශය"
-    ],
-    "answer": 4
-  },
-  {
-    "question": "හැමෝත් සමඟම තම ඉහළ නිලධාරියාගේ ගුණ පමණක් කතා කරන්නේ මින් කවුරුන්ද?",
-    "options": [
-      "සජානි, පවනි",
-      "ගීත්‍යා, තිනිති",
-      "රුක්ෂාන්, දිලිනි",
-      "ශර්මිලා, ඔෂාරා"
-    ],
-    "answer": 4
+import { getStore } from "@netlify/blobs";
+import QRCode from "qrcode";
+import QUESTIONS from "../questions.mjs";
+
+const COUNTDOWN = 5000; // long enough for every phone to notice the start
+const GRACE = 2000; // network delay allowance
+const IDLE = 45000; // a silent player stops holding up the end of the game
+
+/*
+  Storage layout. Each player record is written only by that player, so
+  many phones answering at once cannot overwrite each other.
+    game       phase, seconds, startAt, round   (host writes)
+    board      ranks for the phones              (host writes)
+    images     question number -> version        (host writes)
+    p/<token>  one player
+    n/<name>   reserves a name
+    img/<n>    background picture
+*/
+let store;
+const db = () =>
+  (store ||= getStore({ name: "office-quiz", consistency: "strong" }));
+const read = async (key, fallback) =>
+  (await db().get(key, { type: "json" })) ?? fallback;
+const write = (key, value) => db().setJSON(key, value);
+const NEW_GAME = { phase: "lobby", seconds: 20, startAt: 0, round: 0 };
+
+const json = (data, status = 200) =>
+  Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
+const nameKey = (name) => "n/" + encodeURIComponent(name.toLowerCase());
+
+/* ---------- game logic ---------- */
+function submit(p, game, choice) {
+  const q = QUESTIONS[p.index];
+  const limit = game.seconds * 1000;
+  const taken = Math.max(0, Date.now() - p.startedAt);
+  const inTime = taken <= limit + GRACE;
+  const correct = inTime && choice === q.answer - 1;
+  let points = 0;
+  if (correct) {
+    points = 500 + Math.round(500 * Math.max(0, 1 - taken / limit));
+    p.streak++;
+    p.correct++;
+    p.score += points;
+  } else p.streak = 0;
+  p.time += Math.min(taken, limit);
+  p.answer = {
+    choice: inTime ? choice : -1,
+    correct,
+    points,
+    right: q.answer - 1,
+  };
+  p.history[p.index] = { choice: p.answer.choice, correct };
+}
+
+// Brings a stored player up to date with the current round and clock
+function current(p, game) {
+  if (p.round !== game.round)
+    Object.assign(p, {
+      round: game.round,
+      score: 0,
+      correct: 0,
+      streak: 0,
+      time: 0,
+      index: 0,
+      history: [],
+      answer: null,
+      finished: false,
+      startedAt: Math.max(game.startAt, p.joined + 1000),
+    });
+  if (
+    game.phase === "playing" &&
+    !p.finished &&
+    !p.answer &&
+    Date.now() > p.startedAt + game.seconds * 1000 + GRACE
+  )
+    submit(p, game, -1);
+  return p;
+}
+
+const idle = (p, game) => Date.now() > p.startedAt + game.seconds * 1000 + IDLE;
+
+async function allPlayers(game) {
+  const { blobs } = await db().list({ prefix: "p/" });
+  const list = await Promise.all(blobs.map((b) => read(b.key, null)));
+  return list.filter(Boolean).map((p) => current(p, game));
+}
+
+function ranking(list, game) {
+  return list
+    .sort((a, b) => b.score - a.score || a.time - b.time || a.joined - b.joined)
+    .map((p, i) => ({
+      id: p.id,
+      name: p.name,
+      color: p.color,
+      score: p.score,
+      correct: p.correct,
+      done: p.index + (p.answer ? 1 : 0),
+      finished: p.finished,
+      online: game.phase !== "playing" || p.finished || !idle(p, game),
+      rank: i + 1,
+    }));
+}
+
+function hardest(list) {
+  let worst = null;
+  QUESTIONS.forEach((q, i) => {
+    const tried = list.map((p) => p.history[i]).filter(Boolean);
+    const wrong = tried.filter((h) => !h.correct).length;
+    if (wrong && (!worst || wrong / tried.length > worst.wrong / worst.tried))
+      worst = {
+        number: i + 1,
+        question: q.question,
+        answer: q.options[q.answer - 1],
+        wrong,
+        tried: tried.length,
+      };
+  });
+  return worst;
+}
+
+const saveBoard = (game, players) =>
+  write("board", {
+    round: game.round,
+    count: players.length,
+    ranks: Object.fromEntries(players.map((p) => [p.id, p.rank])),
+  });
+
+// Called by the big screen: builds the scoreboard and ends a finished game
+async function hostState(game) {
+  const list = await allPlayers(game);
+  if (
+    game.phase === "playing" &&
+    list.some((p) => p.finished) &&
+    list.every((p) => p.finished || idle(p, game))
+  ) {
+    game.phase = "ended";
+    await write("game", game);
   }
-];
+  const players = ranking(list, game);
+  await saveBoard(game, players);
+  return {
+    phase: game.phase,
+    seconds: game.seconds,
+    total: QUESTIONS.length,
+    players,
+    startsIn:
+      game.phase === "playing" ? Math.max(0, game.startAt - Date.now()) : 0,
+    hardest: game.phase === "ended" ? hardest(list) : null,
+  };
+}
+
+async function playerState(p, game) {
+  const board = await read("board", { ranks: {}, count: 1 });
+  const s = {
+    phase: game.phase,
+    round: game.round,
+    total: QUESTIONS.length,
+    seconds: game.seconds,
+    players: Math.max(1, board.count),
+    me: {
+      name: p.name,
+      color: p.color,
+      score: p.score,
+      correct: p.correct,
+      streak: p.streak,
+      finished: p.finished,
+      rank: (board.round === game.round && board.ranks[p.id]) || 0,
+    },
+    marks: QUESTIONS.map((_, i) =>
+      p.history[i] ? p.history[i].correct : null,
+    ),
+  };
+  if (game.phase === "playing" && !p.finished) {
+    const q = QUESTIONS[p.index];
+    const images = await read("images", {});
+    s.index = p.index;
+    s.startsIn = Math.max(0, p.startedAt - Date.now());
+    s.remaining = Math.max(
+      0,
+      Math.min(
+        game.seconds * 1000,
+        p.startedAt + game.seconds * 1000 - Date.now(),
+      ),
+    );
+    s.question = q.question;
+    s.options = q.options;
+    s.image = images[p.index] ? `/img/${p.index}?v=${images[p.index]}` : null;
+    s.answer = p.answer;
+  }
+  if (game.phase === "ended")
+    s.review = QUESTIONS.map((q, i) => ({
+      question: q.question,
+      answer: q.options[q.answer - 1],
+      yours: q.options[p.history[i]?.choice] ?? null,
+      correct: !!p.history[i]?.correct,
+    }));
+  return s;
+}
+
+/* ---------- routes ---------- */
+export default async (req) => {
+  const url = new URL(req.url);
+  // works with both /api/... and Netlify's default /.netlify/functions/api/...
+  const route = url.pathname
+    .replace(/^\/\.netlify\/functions\/api/, "/api")
+    .replace(/^\/api\/img\//, "/img/");
+
+  const img = route.match(/^\/img\/(\d+)$/);
+  if (img) {
+    const data = await db().get("img/" + img[1], { type: "arrayBuffer" });
+    if (!data) return new Response("Not found", { status: 404 });
+    return new Response(data, {
+      headers: {
+        "Content-Type": "image/jpeg",
+        "Cache-Control": "public, max-age=31536000",
+      },
+    });
+  }
+
+  let data = {};
+  if (req.method === "POST") {
+    try {
+      data = await req.json();
+    } catch {
+      return json({ error: "Bad request" }, 400);
+    }
+  }
+
+  /* phones */
+  if (route === "/api/join") {
+    const name = String(data.name || "")
+      .trim()
+      .slice(0, 20);
+    if (!name) return json({ error: "නම ඇතුළත් කරන්න" }, 400);
+    const game = await read("game", NEW_GAME);
+    if (game.phase === "ended")
+      return json({ error: "තරගය අවසන්. ඊළඟ වටය එනතුරු රැඳී සිටින්න" }, 409);
+    const token = crypto.randomUUID();
+    const { modified } = await db().setJSON(nameKey(name), token, {
+      onlyIfNew: true,
+    });
+    if (!modified) return json({ error: "මේ නම දැනටමත් භාවිතයේ ඇත" }, 409);
+    await write("p/" + token, {
+      id: token.slice(0, 8),
+      name,
+      color: Math.floor(Math.random() * 8),
+      joined: game.phase === "playing" ? Date.now() : 0,
+      round: -1,
+    });
+    return json({ token });
+  }
+
+  if (["/api/state", "/api/answer", "/api/next"].includes(route)) {
+    const token = data.token || url.searchParams.get("token");
+    const [game, stored] = await Promise.all([
+      read("game", NEW_GAME),
+      read("p/" + token, null),
+    ]);
+    if (!stored) return json({ phase: "kicked" });
+    const p = current(stored, game);
+    if (
+      route !== "/api/state" &&
+      game.phase === "playing" &&
+      !p.finished &&
+      data.index === p.index &&
+      Date.now() >= p.startedAt - 500
+    ) {
+      if (route === "/api/answer" && !p.answer)
+        submit(p, game, Number(data.choice));
+      if (route === "/api/next" && p.answer) {
+        if (p.index + 1 >= QUESTIONS.length) p.finished = true;
+        else {
+          p.index++;
+          p.answer = null;
+          p.startedAt = Date.now();
+        }
+      }
+      await write("p/" + token, p);
+    }
+    return json(await playerState(p, game));
+  }
+
+  /* big screen */
+  const key = process.env.HOST_KEY;
+  if (!key)
+    return json(
+      {
+        error:
+          "Set the HOST_KEY environment variable in Netlify, then deploy again.",
+      },
+      500,
+    );
+  if (url.searchParams.get("key") !== key)
+    return json({ error: "Wrong host key" }, 403);
+  const game = await read("game", NEW_GAME);
+
+  if (route === "/api/host") return json(await hostState(game));
+
+  if (route === "/api/setup") {
+    const link = url.origin + "/play";
+    const images = await read("images", {});
+    return json({
+      link,
+      qr: await QRCode.toDataURL(link, { width: 600, margin: 2 }),
+      questions: QUESTIONS.map((q, i) => ({
+        question: q.question,
+        image: images[i] ? `/img/${i}?v=${images[i]}` : null,
+      })),
+    });
+  }
+  if (route === "/api/start") {
+    const list = await allPlayers(game);
+    if (!list.length) return json({ error: "No players yet" }, 400);
+    await write("game", {
+      phase: "playing",
+      round: game.round + 1,
+      startAt: Date.now() + COUNTDOWN,
+      seconds: Math.min(120, Math.max(5, Number(data.seconds) || 20)),
+    });
+    return json({});
+  }
+  if (route === "/api/end") {
+    if (game.phase === "playing") {
+      await saveBoard(game, ranking(await allPlayers(game), game));
+      await write("game", { ...game, phase: "ended" });
+    }
+    return json({});
+  }
+  if (route === "/api/reset") {
+    await write("game", { ...game, phase: "lobby" });
+    return json({});
+  }
+  if (route === "/api/kick") {
+    const { blobs } = await db().list({ prefix: "p/" });
+    for (const b of blobs) {
+      const p = await read(b.key, null);
+      if (p?.id === data.id)
+        await Promise.all([db().delete(b.key), db().delete(nameKey(p.name))]);
+    }
+    return json({});
+  }
+  if (route === "/api/image") {
+    const i = Number(data.index);
+    if (!Number.isInteger(i) || i < 0 || i >= QUESTIONS.length)
+      return json({ error: "Bad question" }, 400);
+    const images = await read("images", {});
+    if (!data.image) {
+      delete images[i];
+      await db().delete("img/" + i);
+    } else {
+      const m = String(data.image).match(/^data:image\/jpeg;base64,(.+)$/);
+      if (!m) return json({ error: "Bad image" }, 400);
+      const bytes = Buffer.from(m[1], "base64");
+      await db().set("img/" + i, new Blob([bytes]));
+      images[i] = Date.now();
+    }
+    await write("images", images);
+    return json({ image: images[i] ? `/img/${i}?v=${images[i]}` : null });
+  }
+  return json({ error: "Not found" }, 404);
+};
