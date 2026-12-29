@@ -1,15 +1,13 @@
 {
-  "name": "office-quiz-live",
+  "name": "office-quiz-netlify",
   "version": "1.0.0",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js"
-  },
+  "private": true,
+  "type": "module",
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "dependencies": {
-    "@fontsource/noto-sans-sinhala": "^5.3.1",
+    "@netlify/blobs": "^11.1.15",
     "qrcode": "^1.5.4"
   }
 }
