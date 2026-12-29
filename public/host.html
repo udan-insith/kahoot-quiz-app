@@ -61,6 +61,21 @@ select{padding:11px;border-radius:10px;background:var(--navy2);border:2px solid 
 #hard p{font-weight:800;margin:6px 0}
 .end-actions{display:flex;justify-content:center;gap:16px}
 #images .sub{margin-bottom:18px}
+#qBox{border-radius:16px;background:var(--navy2) center/cover no-repeat;min-height:190px;display:grid;align-items:end;overflow:hidden;margin-top:4px}
+#qBox p{padding:28px;text-align:center;font-size:clamp(1.4rem,2.6vw,2.3rem);font-weight:800;line-height:1.6}
+#qBox.photo{min-height:42vh}
+#qBox.photo p{padding-top:70px;background:linear-gradient(transparent,#0a1220d9 55px,#0a1220e6)}
+#qTrack{height:10px;border-radius:8px;background:#ffffff2b;margin:14px 0;overflow:hidden}
+#qTime{display:block;height:100%;background:var(--gold);transform-origin:left}
+#qOpts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#qOpts div{display:flex;gap:14px;align-items:center;padding:16px 20px;border-radius:12px;font-size:1.6rem;font-weight:800;background:#c4362c;transition:opacity .3s}
+#qOpts div:nth-child(2){background:#245fb8}#qOpts div:nth-child(3){background:#a86700}#qOpts div:nth-child(4){background:#217348}
+#qOpts b{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;flex:none}
+#qOpts .dim{opacity:.22}
+#qOpts div.right:nth-child(n){background:#1f8a53;outline:5px solid #fff}
+.nav{display:flex;justify-content:center;gap:16px;margin:22px 0}
+.nav .btn{font-size:1.35rem;padding:15px 46px}
+@media(max-width:700px){#qOpts{grid-template-columns:1fr}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .card{display:flex;flex-direction:column;gap:10px;background:var(--navy2);border-radius:12px;padding:14px;font-weight:700}
 .thumb{height:140px;border-radius:8px;background:#0005 center/cover no-repeat;display:grid;place-items:center;margin-top:auto}
@@ -91,6 +106,8 @@ input[type=file]{font-size:.85rem}
       <div class="row">
         <label>ප්‍රශ්නයකට තත්පර
           <select id="seconds"><option>10</option><option>15</option><option selected>20</option><option>30</option><option>45</option><option>60</option></select></label>
+        <label>Questions
+          <select id="mode"><option value="host">I move to the next one</option><option value="self">Players go on their own</option></select></label>
         <button class="line-btn" id="openImages">Question images</button>
         <button class="btn" id="start" disabled>Start game</button>
       </div>
@@ -104,6 +121,15 @@ input[type=file]{font-size:.85rem}
 
   <section id="playing" class="hidden">
     <div class="sub"><span id="progress"></span><button class="line-btn" id="end">End game</button></div>
+    <div id="stage" class="hidden">
+      <div id="qBox"><p id="qText"></p></div>
+      <div id="qTrack"><i id="qTime"></i></div>
+      <div id="qOpts"></div>
+      <div class="nav">
+        <button class="line-btn" id="reveal">Show answer</button>
+        <button class="btn" id="next">Next question</button>
+      </div>
+    </div>
     <div id="board"></div>
   </section>
 
@@ -174,15 +200,48 @@ function render() {
   }
   if (phase === 'playing') {
     drawBoard(players, total);
-    $('progress').textContent = `අවසන් කළ අය: ${players.filter(p => p.finished).length} / ${players.length}`;
+    drawStage(state.stage, players.length, total);
   }
   if (phase !== lastPhase) {
     clearInterval(countTimer); $('countdown').classList.add('hidden');
     if (phase === 'lobby') { celebrate(0); Sound.startMusic(); }
-    if (phase === 'playing') { $('board').replaceChildren(); drawBoard(players, total); Sound.stopMusic(); countdown(state.startsIn); }
+    if (phase === 'playing') { $('board').replaceChildren(); drawBoard(players, total); Sound.stopMusic(); if (state.mode !== 'host') countdown(state.startsIn); }
     if (phase === 'ended') { Sound.stopMusic(); drawResults(players, state.hardest); }
     lastPhase = phase;
   }
+}
+
+let stageKey = '', deadline = 0, stageTimer;
+function drawStage(s, count, total) {
+  $('stage').classList.toggle('hidden', !s);
+  $('board').classList.toggle('hidden', !!s && !s.closed);
+  if (!s) {
+    $('progress').textContent = `අවසන් කළ අය: ${state.players.filter(p => p.finished).length} / ${count}`;
+    return;
+  }
+  const key = state.round + ':' + s.index;
+  if (stageKey !== key) {
+    stageKey = key;
+    $('qText').textContent = s.question;
+    $('qOpts').replaceChildren(...s.options.map((text, i) => {
+      const d = el('div'); d.append(el('b', '', i + 1), el('span', '', text)); return d;
+    }));
+    deadline = performance.now() + s.startsIn + s.remaining;
+    clearInterval(countTimer); $('countdown').classList.add('hidden'); countdown(s.startsIn);
+    clearInterval(stageTimer);
+    stageTimer = setInterval(() => {
+      const left = Math.max(0, Math.min(state.seconds * 1000, deadline - performance.now()));
+      $('qTime').style.transform = `scaleX(${state.stage?.closed ? 0 : left / (state.seconds * 1000)})`;
+    }, 100);
+    scrollTo(0, 0);
+  }
+  $('qBox').style.backgroundImage = s.image ? `url("${s.image}")` : '';
+  $('qBox').classList.toggle('photo', !!s.image);
+  [...$('qOpts').children].forEach((d, i) => d.className = s.closed ? (i === s.right ? 'right' : 'dim') : '');
+  $('progress').textContent = `ප්‍රශ්නය ${s.index + 1} / ${total}, පිළිතුරු දුන් අය ${s.answered} / ${count}`;
+  $('reveal').classList.toggle('hidden', s.closed);
+  $('next').classList.toggle('hidden', !s.closed);
+  $('next').textContent = s.index + 1 === total ? 'Show winners' : 'Next question';
 }
 
 function countdown(ms) {
@@ -292,7 +351,15 @@ async function shrink(f) {
   return c.toDataURL('image/jpeg', .82);
 }
 
-$('start').onclick = () => api('start', { seconds: +$('seconds').value });
+$('start').onclick = () => api('start', { seconds: +$('seconds').value, mode: $('mode').value });
+$('reveal').onclick = () => api('reveal', { from: state.stage.index });
+$('next').onclick = () => api('advance', { from: state.stage.index });
+// presentation clicker or keyboard: right arrow / Page Down
+document.addEventListener('keydown', e => {
+  if (!['ArrowRight', 'PageDown'].includes(e.key) || state?.phase !== 'playing' || !state.stage) return;
+  e.preventDefault();
+  (state.stage.closed ? $('next') : $('reveal')).click();
+});
 $('end').onclick = () => confirm('End the game now?') && api('end');
 $('reset').onclick = () => api('reset');
 $('again').onclick = () => { Sound.laugh(); celebrate(); };

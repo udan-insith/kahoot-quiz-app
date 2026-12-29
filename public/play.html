@@ -164,7 +164,7 @@ async function poll() {
     $('net').classList.add('hidden');
     render(data);
   } catch { if (asked !== version) return; $('net').classList.remove('hidden'); }
-  if (token) pollTimer = setTimeout(poll, state?.phase === 'playing' && !state.me.finished ? 4000 : state?.phase === 'ended' ? 5000 : 2000);
+  if (token) pollTimer = setTimeout(poll, state?.phase === 'playing' && !state.me.finished ? (state.mode === 'host' ? 1800 : 4000) : state?.phase === 'ended' ? 5000 : 2000);
 }
 // sends an answer or "next", and throws away any older update still on its way
 async function act(url, data) {
@@ -175,7 +175,7 @@ async function act(url, data) {
     version++;
     $('net').classList.add('hidden');
     return await res.json();
-  } finally { pollTimer = setTimeout(poll, 4000); }
+  } finally { pollTimer = setTimeout(poll, state?.mode === 'host' ? 1800 : 4000); }
 }
 function stopClocks() { cancelAnimationFrame(raf); clearInterval(countTimer); clearTimeout(nextTimer); }
 function leave() {
@@ -204,7 +204,7 @@ function render(s) {
 }
 
 function countdown(s) {
-  show('count'); clearInterval(countTimer);
+  show('count'); clearInterval(countTimer); cancelAnimationFrame(raf); $('result').className = '';
   const go = performance.now() + s.startsIn;
   const step = () => {
     const left = go - performance.now();
@@ -290,11 +290,12 @@ function reveal(s) {
   const note = [a.correct ? `+${a.points} ලකුණු` : 'නිවැරදි පිළිතුර කොළ පාටින්'];
   if (a.correct && s.me.streak > 1) note.push(`පිට පිට ${s.me.streak}ක් නිවැරදියි`);
   if (up) note.push(`${s.me.rank} වන ස්ථානයට ඉහළට`);
+  if (s.mode === 'host') note.push('ඊළඟ ප්‍රශ්නය එනතුරු රැඳී සිටින්න');
   $('result').replaceChildren(a.correct ? 'නිවැරදියි!' : a.choice === -1 ? 'කාලය අවසන්' : 'වැරදියි', el('small', '', note.join(', ')));
   $('result').className = 'show' + (a.correct ? '' : ' no');
   a.correct ? Sound.correct() : Sound.wrong();
   navigator.vibrate?.(a.correct ? 80 : [80, 60, 80]);
-  moveOn(s.index);
+  if (s.mode !== 'host') moveOn(s.index);
 }
 
 function moveOn(index) {
